@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #2d2d2d; /* Fondo gris oscuro */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22 viewBox=%220 0 100 100%22%3e%3cpath fill=%22%23333%22 d=%22M0 0h100v100H0z%22/%3e%3cpath fill=%22%23444%22 d=%22M0 50h100v100H0z%22/%3e%3cpath fill=%22%23555%22 d=%22M0 20h100v20H0z%22/%3e%3cpath fill=%22%23666%22 d=%22M0 30h100v20H0z%22/%3e%3cpath fill=%22%23777%22 d=%22M0 40h100v20H0z%22/%3e%3cpath fill=%22%23888%22 d=%22M0 50h100v20H0z%22/%3e%3cpath fill=%22%23999%22 d=%22M0 60h100v20H0z%22/%3e%3cpath fill=%22%23aaa%22 d=%22M0 70h100v20H0z%22/%3e%3cpath fill=%22%23bbb%22 d=%22M0 80h100v20H0z%22/%3e%3cpath fill=%22%23ccc%22 d=%22M0 90h100v20H0z%22/%3e%3cpath fill=%22%23ddd%22 d=%22M0 100h100v20H0z%22/%3e%3c/svg%3e');
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            transition: all 0.5s ease;
+            position: relative;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #2d2d2d;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+        }
+
+        .btn-small {
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            margin-top: 15px;
+        }
+
+        .btn-small:hover {
+            background: #ff4757;
+        }
+
+        .btn-yes {
+            background: #2ed573;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.4);
+        }
+        .btn-yes:hover { background: #7bed9f; }
+
+        .btn-no {
+            background: #ff4757;
+        }
+
+        .heart, .star {
+            font-size: 3rem;
+            color: #ff4757;
+            margin-bottom: 15px;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-weight: bold;
+            color: #000;
+            font-size: 1.2rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .rave-message {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container fade-in" id="card">
+        <!-- El contenido cambiará con JavaScript -->
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+
+        function showScreen(screenName) {
+            card.classList.remove('fade-in');
+            void card.offsetWidth; 
+            card.classList.add('fade-in');
+
+            if (screenName === 'inicio') {
+                card.innerHTML = `
+                    <div class="heart">❤️</div>
+                    <h1>Hola...</h1>
+                    <p class="subtitle">Maramor</p>
+                    <button class="btn" onclick="showScreen('segundo')">Dar click aquí</button>
+                `;
+            } else if (screenName === 'segundo') {
+                card.innerHTML = `
+                    <div class="star">⭐</div>
+                    <h1>Love U 🌟</h1>
+                    <p class="subtitle">¿Sería tan amable usted de...</p>
+                    <p class="emoji">☁️</p>
+                    <button class="btn" onclick="showScreen('tercero')">Dar click aquí</button>
+                `;
+            } else if (screenName === 'tercero') {
+                card.innerHTML = `
+                    <div class="star">⭐</div>
+                    <h1>Señorita Linda</h1>
+                    <p class="subtitle">¿Sería tan amable de que usted acepte ir a tomar un cafecito 🫖❤️ y luego ir al cine 🎬❤️?</p>
+                    <div class="options">
+                        <button class="btn btn-yes" onclick="showScreen('cuarto')">SI, WHITE ❤️</button>
+                        <button class="btn btn-no" onclick="showScreen('quinto')">NO, PAOLA ❤️</button>
+                    </div>
+                `;
+            } else if (screenName === 'cuarto') {
+                card.innerHTML = `
+                    <div class="heart">❤️</div>
+                    <h1>¡Sí!</h1>
+                    <p class="subtitle">Entonces la espero en Rave, con la respuesta.</p>
+                    <p class="emoji">☁️❤️</p>
+                    <button class="btn" onclick="showScreen('inicio')">Empezar de nuevo</button>
+                `;
+            } else if (screenName === 'quinto') {
+                card.innerHTML = `
+                    <div class="heart">❤️</div>
+                    <h1>Gracias por tu tiempo.</h1>
+                    <p class="subtitle">Maramor 🌤️</p>
+                    <button class="btn" onclick="showScreen('inicio')">Empezar de nuevo</button>
+                `;
+            }
+        }
+
+        showScreen('inicio');
+
+    </script>
+</body>
+</html>
